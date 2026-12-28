@@ -461,40 +461,42 @@
 	}}
 />
 
-<div class="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
-	<header class="mb-6 text-center">
-		<h1 class="text-3xl font-bold tracking-tight text-slate-900">Mini Media Converter</h1>
-		<p class="mx-auto mt-2 max-w-xl text-sm text-balance text-slate-600">
-			Trim clips, compress MP4, convert to WebM or GIF, and extract audio directly in your browser
-			with self-hosted FFmpeg WASM. Zero uploads.
-		</p>
+<div class="mx-auto w-full max-w-5xl px-4 sm:px-6 {!hasWorkspaceData ? 'py-8' : 'py-5'}">
+	{#if !hasWorkspaceData}
+		<header class="mb-6 text-center">
+			<h1 class="text-3xl font-bold tracking-tight text-slate-900">Mini Media Converter</h1>
+			<p class="mx-auto mt-2 max-w-xl text-sm text-balance text-slate-600">
+				Trim clips, compress MP4, convert to WebM or GIF, and extract audio directly in your browser
+				with self-hosted FFmpeg WASM. Zero uploads.
+			</p>
 
-		<!-- Engine Status Pills -->
-		<div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium">
-			<span
-				class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 ring-1 ring-inset {coiEnabled
-					? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20'
-					: 'bg-amber-50 text-amber-700 ring-amber-600/20'}"
-			>
-				<span class="h-1.5 w-1.5 rounded-full {coiEnabled ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
-				{coiEnabled ? 'Cross-Origin Isolated (SharedArrayBuffer)' : 'Single-Thread Mode Only'}
-			</span>
+			<!-- Engine Status Pills -->
+			<div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium">
+				<span
+					class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 ring-1 ring-inset {coiEnabled
+						? 'bg-emerald-50 text-emerald-700 ring-emerald-600/20'
+						: 'bg-amber-50 text-amber-700 ring-amber-600/20'}"
+				>
+					<span class="h-1.5 w-1.5 rounded-full {coiEnabled ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+					{coiEnabled ? 'Cross-Origin Isolated (SharedArrayBuffer)' : 'Single-Thread Mode Only'}
+				</span>
 
-			<span
-				class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-600 ring-1 ring-inset ring-slate-200"
-			>
-				{#if engineStatus === 'loading'}
-					Loading {activeThreadMode === 'mt' ? 'multi-thread' : 'single-thread'} core...
-				{:else if engineStatus === 'ready'}
-					Engine ready: {activeThreadMode === 'mt' ? 'Multi-threaded' : 'Single-threaded'}
-				{:else if engineStatus === 'error'}
-					Engine error
-				{:else}
-					Engine: Lazy-load on first convert
-				{/if}
-			</span>
-		</div>
-	</header>
+				<span
+					class="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-600 ring-1 ring-inset ring-slate-200"
+				>
+					{#if engineStatus === 'loading'}
+						Loading {activeThreadMode === 'mt' ? 'multi-thread' : 'single-thread'} core...
+					{:else if engineStatus === 'ready'}
+						Engine ready: {activeThreadMode === 'mt' ? 'Multi-threaded' : 'Single-threaded'}
+					{:else if engineStatus === 'error'}
+						Engine error
+					{:else}
+						Engine: Lazy-load on first convert
+					{/if}
+				</span>
+			</div>
+		</header>
+	{/if}
 
 	<!-- Banners -->
 	{#if errorMessage}
